@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KV Remote</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <main>
+    <header><span aria-hidden="true">KV</span><strong>KV Remote</strong></header>
+    <h1>Chọn cách hỗ trợ</h1>
+    <div class="modes" role="group" aria-label="Chế độ hỗ trợ">
+      <button id="mode-guide" type="button" aria-pressed="true">Chỉ dẫn trên tab</button>
+      <button id="mode-windows" type="button" aria-pressed="false">Điều khiển Windows</button>
+    </div>
+    <section id="guide-mode">
+      <p>Gửi ảnh tab KiotViet và khoanh vị trí để khách tự thao tác.</p>
+      <button class="submit" id="open-guide" type="button" disabled>Mở bảng chỉ dẫn</button>
+      <p id="guide-feedback" role="status" hidden></p>
+    </section>
+    <section id="windows-mode" hidden>
+    <div class="roles" role="group" aria-label="Vai trò">
+      <button id="customer" type="button" aria-pressed="true">Nhận hỗ trợ</button>
+      <button id="staff" type="button" aria-pressed="false">Hỗ trợ khách hàng</button>
+    </div>
+    <p id="instructions"></p>
+    <form id="session" novalidate>
+      <div id="id-field" hidden>
+        <label for="remote-id">ID máy khách</label>
+        <input id="remote-id" inputmode="numeric" autocomplete="off" spellcheck="false"
+               maxlength="24" aria-describedby="feedback">
+      </div>
+      <button class="submit" id="submit" type="submit"></button>
+    </form>
+    <p id="feedback" role="status" aria-live="polite" hidden></p>
+    </section>
+  </main>
+</body>
+</html>

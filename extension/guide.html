@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chỉ dẫn trên tab · KV Remote</title>
+  <link rel="stylesheet" href="guide.css">
+  <script type="module" src="guide.mjs"></script>
+</head>
+<body>
+  <main>
+    <header><span aria-hidden="true">KV</span> KV Remote</header>
+    <h1>Chỉ dẫn trên tab</h1>
+    <details id="settings">
+      <summary>Máy chủ kết nối</summary>
+      <form id="server-form">
+        <label for="server">Địa chỉ máy chủ</label>
+        <input id="server" type="url" placeholder="https://may-chu-cua-ban" required>
+        <button type="submit">Lưu máy chủ</button>
+      </form>
+      <p id="server-label"></p>
+    </details>
+    <section id="start">
+      <div class="roles" role="group" aria-label="Vai trò">
+        <button type="button" id="owner-role" aria-pressed="true">Nhận hướng dẫn</button>
+        <button type="button" id="staff-role" aria-pressed="false">Hướng dẫn khách</button>
+      </div>
+      <section id="owner-start">
+        <p>Chọn đúng tab KiotViet rồi tạo mã để mời người hỗ trợ.</p>
+        <button type="button" id="create">Tạo phiên cho tab này</button>
+      </section>
+      <form id="staff-start" hidden>
+        <label for="name">Tên hiển thị của bạn</label>
+        <input id="name" maxlength="64" autocomplete="off" required>
+        <label for="invite-id">ID phiên</label>
+        <input id="invite-id" inputmode="numeric" maxlength="8" autocomplete="off" required>
+        <label for="invite-password">Mật khẩu của phiên</label>
+        <input id="invite-password" type="password" maxlength="32" autocomplete="off" required>
+        <button type="submit">Gửi yêu cầu tham gia</button>
+      </form>
+    </section>
+    <section id="session" hidden>
+      <div class="session-header">
+        <strong id="session-id"></strong>
+        <button class="stop" type="button" id="stop">Kết thúc phiên</button>
+      </div>
+      <div id="invitation" hidden>
+        <label for="share-password">Mật khẩu của phiên</label>
+        <input id="share-password" readonly>
+        <p>Gửi ID và mật khẩu cho người bạn đang trao đổi.</p>
+      </div>
+      <div id="approval" hidden>
+        <p id="join-request"></p>
+        <button type="button" id="approve">Cho phép nhận ảnh</button>
+      </div>
+      <section id="owner-tools" hidden>
+        <p>Chụp và kiểm tra ảnh trước khi gửi. Dấu chỉ dẫn sẽ xuất hiện trên tab khách đang mở.</p>
+        <button type="button" id="capture">Chụp ảnh tab</button>
+        <section id="preview" hidden>
+          <img id="preview-image" alt="Ảnh tab đang chờ bạn duyệt">
+          <div class="pair">
+            <button type="button" id="send">Gửi ảnh này</button>
+            <button type="button" id="discard" class="secondary">Bỏ ảnh</button>
+          </div>
+        </section>
+      </section>
+      <section id="staff-tools" hidden>
+        <p id="staff-tip">Chờ khách duyệt và gửi ảnh tab.</p>
+        <div id="annotation" hidden>
+          <label for="annotation-note">Lời chỉ dẫn (tùy chọn)</label>
+          <input id="annotation-note" maxlength="180" placeholder="Ví dụ: Bấm Khổ giấy">
+          <button class="image-button" type="button" id="mark" aria-label="Bấm vị trí cần khoanh trên ảnh">
+            <img id="staff-image" alt="Ảnh tab do khách gửi">
+            <span id="local-mark" hidden></span>
+          </button>
+          <button type="button" id="mark-center" class="secondary">Khoanh giữa ảnh</button>
+        </div>
+      </section>
+    </section>
+    <p id="feedback" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

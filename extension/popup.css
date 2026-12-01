@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #173943;
+  background: #f4f8f8;
+}
+
+body { margin: 0; width: 374px; }
+main { padding: 19px; }
+header { display: flex; align-items: center; gap: 9px; font-size: 14px; }
+header span { padding: 6px 7px; border-radius: 8px; background: #173943; color: #fff; font-weight: 700; }
+h1 { margin: 18px 0 12px; font-size: 23px; line-height: 1.25; }
+.roles, .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border: 1px solid #cedbde; border-radius: 10px; }
+.roles { margin-top: 13px; }
+.roles button, .modes button { padding: 8px 4px; border: 0; background: transparent; font-size: 13px; }
+.roles button[aria-pressed="true"], .modes button[aria-pressed="true"] { background: #d6efeb; color: #07584f; }
+#open-guide { margin-top: 13px; }
+p { margin: 11px 0 0; font-size: 13px; line-height: 1.55; color: #425d66; }
+form { margin-top: 13px; }
+label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 650; }
+input, button { width: 100%; box-sizing: border-box; border-radius: 7px; font: inherit; color: inherit; }
+input { padding: 8px 11px; margin: 0 0 10px; border: 1px solid #7796a0; background: white; }
+input[aria-invalid="true"] { border-color: #ab2823; }
+button { font-weight: 650; cursor: pointer; }
+.submit { padding: 10px 12px; color: #fff; border: 0; background: #05645a; }
+.submit:hover:not(:disabled) { background: #034e46; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 3px solid #176ba6; outline-offset: 2px; }
+#feedback.error { color: #992822; }

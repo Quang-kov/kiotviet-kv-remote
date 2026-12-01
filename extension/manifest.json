@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "KV Remote",
+  "short_name": "KV Remote",
+  "version": "0.3.2",
+  "minimum_chrome_version": "116",
+  "description": "Chỉ dẫn trên tab KiotViet và hỗ trợ từ xa trên Windows.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1mKDW84O0X2KFBq3WNftrDw3GJ8NK/xnIliOVhWYxygBGWdjYOVPkZqWjdiAfJUCbh91sR/IFtW6O3DqLTRsvND94Po45YrGaRKRXfMbOvwoM8N0iutWd/lLrvXj4iYUAa/Dozz/SpRjRUGy4fdW91oz3hSEKf9AKvcHmBjblY7DaTy0Xwa4EG7/99NRan4MHxP9v1NpQy+AC1s6yJ/74jl1hKxSBW2GTLnGC8MQPvFy/llag9dcNW4qAuphjg09lzlXn6EH33qq97G3TQWhuKO9p8zqh7WTrSZZCRqod/Gs3WfMbeE9awySifMlFI3KHW165OR6095h3EhvRLJPEQIDAQAB",
+  "permissions": ["activeTab", "nativeMessaging", "scripting", "sidePanel", "storage"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "background": { "service_worker": "guide-background.js" },
+  "side_panel": { "default_path": "guide.html" },
+  "action": {
+    "default_title": "KV Remote",
+    "default_popup": "popup.html"
+  }
+}

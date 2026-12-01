@@ -1,0 +1,32 @@
+:root { color-scheme: light; font: 14px/1.55 "Segoe UI", system-ui, sans-serif; color: #173943; background: #edf5f3; }
+body { margin: 0; }
+main { max-width: 560px; padding: 18px; margin: auto; }
+header { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+header span { background: #193c46; color: white; border-radius: 8px; padding: 4px 6px; }
+h1 { margin: 12px 0; line-height: 1.2; font-size: 24px; }
+p { margin: 8px 0; }
+summary { cursor: pointer; color: #175a55; font-weight: 650; }
+details, #start, #session { background: #fff; border: 1px solid #cfdfde; padding: 12px; border-radius: 12px; margin-bottom: 12px; }
+form { margin-top: 8px; }
+label { display: block; font-weight: 650; }
+button, input { box-sizing: border-box; font: inherit; border-radius: 7px; }
+input { width: 100%; border: 1px solid #799598; padding: 7px 9px; margin: 3px 0 8px; color: #173943; background: #fff; }
+input[readonly] { font: 600 14px monospace; }
+button { border: 0; padding: 7px 11px; color: white; background: #09665d; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .65; cursor: default; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #2278b3; outline-offset: 2px; }
+.roles, .session-header, .pair { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.roles button { flex: 1; font-size: 13px; background: #edf5f3; color: #194641; }
+.roles button[aria-pressed=true] { background: #c9e8e1; color: #104640; }
+.secondary { background: #e8eeef; color: #173943; }
+.stop { background: #8f3330; font-size: 12px; }
+#server-label { color: #456067; overflow-wrap: anywhere; }
+#session-id { font-variant-numeric: tabular-nums; }
+#preview, #annotation { margin-top: 12px; }
+img { display: block; width: 100%; height: auto; border-radius: 5px; }
+.pair { margin-top: 7px; justify-content: start; row-gap: 6px; flex-wrap: wrap; }
+.image-button { position: relative; display: block; padding: 0; width: 100%; overflow: hidden; cursor: crosshair; background: #dee8e8; }
+#mark-center { margin-top: 8px; }
+#local-mark { position: absolute; width: 22px; height: 22px; border: 3px solid #ffb341; box-shadow: 0 0 0 1px #273b3c; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+#feedback { min-height: 21px; overflow-wrap: anywhere; }
+#feedback.error { color: #9a2c26; }
