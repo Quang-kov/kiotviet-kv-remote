@@ -69,7 +69,13 @@ async function capture(binding) {
   }
   const before = await inspectTab(binding);
   if (!(await overlay(before.binding, "clear"))) throw new Error("Trang đã thay đổi. Vui lòng chụp lại.");
-  const image = await chrome.tabs.captureVisibleTab(binding.windowId, { format: "jpeg", quality: 60 });
+  await overlay(before.binding, "mask");
+  let image;
+  try {
+    image = await chrome.tabs.captureVisibleTab(binding.windowId, { format: "jpeg", quality: 60 });
+  } finally {
+    await overlay(before.binding, "unmask").catch(() => {});
+  }
   const after = await inspectTab(before.binding);
   if (!sameView(before, after)) {
     throw new Error("Tab đã thay đổi khi chụp. Vui lòng chụp lại.");

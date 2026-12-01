@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "KV Remote",
   "short_name": "KV Remote",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "minimum_chrome_version": "116",
   "description": "Chỉ dẫn trên tab KiotViet và hỗ trợ từ xa trên Windows.",
   "icons": {

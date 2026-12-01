@@ -1,4 +1,4 @@
-# KV Remote 0.3.3
+# KV Remote 0.4.0
 
 Khách hàng và nhân viên cùng dùng một extension Chrome 116 trở lên. **Chỉ dẫn trên tab** cho phép khoanh vị trí trên tab khách đã chọn. **Điều khiển Windows** dùng RustDesk để xem màn hình và thao tác chuột, bàn phím.
 

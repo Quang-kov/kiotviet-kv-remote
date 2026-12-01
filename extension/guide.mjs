@@ -15,6 +15,7 @@ let role = "owner";
 let busy = false;
 let session;
 let pollTimer;
+let stepTimer;
 
 function feedback(text, error = false) {
   node("feedback").textContent = text;
@@ -131,6 +132,7 @@ function resetStaffImage(current) {
 function detach(current) {
   if (session !== current) return;
   clearTimeout(pollTimer);
+  clearTimeout(stepTimer);
   session = undefined;
   if (current.binding) tabAction("stop", {}, current.binding).catch(() => {});
   node("preview-image").removeAttribute("src");
@@ -370,6 +372,17 @@ window.addEventListener("pagehide", () => {
   if (!current) return;
   detach(current);
   request(current, "close", {}, true).catch(() => {});
+});
+chrome.runtime.onMessage.addListener((message, sender) => {
+  if (sender.id !== chrome.runtime.id || message?.channel !== "kv-guide-step") return;
+  const current = session;
+  if (!current || current.role !== "owner" || current.phase !== "active" ||
+      current.binding?.scope !== message.scope || current.preview) return;
+  clearTimeout(stepTimer);
+  feedback("Đã thao tác xong bước vừa khoanh — đang chụp ảnh bước tiếp theo…");
+  stepTimer = setTimeout(() => {
+    if (session === current && !busy && !current.preview) run(capturePreview);
+  }, 600);
 });
 
 const saved = await chrome.storage.local.get("kvGuideEndpoint");

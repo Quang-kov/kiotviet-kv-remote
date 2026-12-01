@@ -167,11 +167,17 @@ test("text-only updates preserve stable controls and invalidate moved controls o
   const time = { nodeType: 1, closest: () => null };
   const timeText = { nodeType: 3, parentElement: time };
   const button = { nodeType: 1, closest: () => button, getBoundingClientRect: () => ({ x, y: 50, width: 80, height: 30 }) };
+  const maskLayer = { children: [], className: "", style: {}, setAttribute() {}, set textContent(v) { if (v === "") this.children = []; }, append(el) { this.children.push(el); } };
   const makeElement = () => ({
     isConnected: false, style: {}, classList: { add() {}, remove() {} },
     setAttribute() {}, attachShadow: () => ({ append() {} }),
-    contains: () => false
+    contains: () => false, children: [],
+    set textContent(v) { if (v === "") this.children = []; },
+    append(el) { this.children.push(el); }
   });
+  const sensitiveInput = { getBoundingClientRect: () => ({ left: 20, top: 30, width: 120, height: 28 }) };
+  let clickHandler;
+  const sentMessages = [];
   class MutationObserver {
     constructor(callback) { mutations = callback; }
     observe() {}
@@ -179,19 +185,26 @@ test("text-only updates preserve stable controls and invalidate moved controls o
   }
   const document = {
     documentElement: { append(element) { element.isConnected = true; } },
-    createElement: makeElement,
-    querySelectorAll: () => [button]
+    createElement: () => makeElement(),
+    querySelectorAll: selector => selector.includes("password") ? [sensitiveInput] : [button]
   };
   const context = {
     document, MutationObserver, Node: { ELEMENT_NODE: 1, TEXT_NODE: 3 }, innerWidth: 600, innerHeight: 400,
     location: { href: "https://lab.kiotviet.vn/manager", origin: "https://lab.kiotviet.vn" },
-    chrome: { runtime: { id: "kv", onMessage: { addListener(fn) { listener = fn; } } } },
-    window: { addEventListener() {} }, setTimeout: () => 1, clearTimeout() {}
+    chrome: {
+      runtime: {
+        id: "kv",
+        onMessage: { addListener(fn) { listener = fn; } },
+        sendMessage: async msg => { sentMessages.push(msg); }
+      }
+    },
+    window: { addEventListener(type, fn) { if (type === "click") clickHandler = fn; } },
+    setTimeout: () => 1, clearTimeout() {}
   };
   vm.runInNewContext(source, context);
-  const send = action => {
+  const send = (action, extra = {}) => {
     let value;
-    listener({ channel: "kv-guide-overlay", action, scope: "scope-a", origin: context.location.origin },
+    listener({ channel: "kv-guide-overlay", action, scope: "scope-a", origin: context.location.origin, ...extra },
       { id: "kv" }, result => { value = result; });
     return value;
   };
@@ -208,4 +221,12 @@ test("text-only updates preserve stable controls and invalidate moved controls o
   assert.equal(send("inspect").revision, initial + 1);
   mutations([{ type: "characterData", target: { nodeType: 3, parentElement: button } }]);
   assert.equal(send("inspect").revision, initial + 2);
+
+  assert.equal(send("mask"), true);
+  assert.equal(send("inspect").revision, initial + 2);
+  assert.equal(send("unmask"), true);
+  assert.equal(send("mark", { x: 0.5, y: 0.5, text: "Click", revision: initial + 2, url: context.location.href }), true);
+  clickHandler({ clientX: 300, clientY: 200 });
+  assert.deepEqual(sentMessages, [{ channel: "kv-guide-step", scope: "scope-a" }]);
+  assert.ok(maskLayer);
 });

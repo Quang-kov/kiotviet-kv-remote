@@ -12,15 +12,20 @@
     "transform:translate(-50%,-50%);border:4px solid #ffb341;border-radius:50%;box-shadow:0 0 0 2px #13343b;",
     "pointer-events:none;} .marker.visible{display:block;} .note{position:fixed;display:none;max-width:280px;",
     "padding:8px 10px;border-radius:8px;background:#13343b;color:white;overflow-wrap:anywhere;",
-    "font:14px/1.4 'Segoe UI',sans-serif;} .note.visible{display:block;}"
+    "font:14px/1.4 'Segoe UI',sans-serif;} .note.visible{display:block;}",
+    ".mask-layer{position:fixed;inset:0;pointer-events:none;}",
+    ".mask-box{position:fixed;border-radius:4px;background:#13343b;}"
   ].join("");
+  const maskLayer = document.createElement("div");
+  maskLayer.className = "mask-layer";
+  maskLayer.setAttribute("aria-hidden", "true");
   const marker = document.createElement("div");
   marker.className = "marker";
   marker.setAttribute("aria-hidden", "true");
   const note = document.createElement("div");
   note.className = "note";
   note.setAttribute("role", "status");
-  root.append(style, marker, note);
+  root.append(style, maskLayer, marker, note);
 
   let revision = 0;
   let sharing = false;
@@ -28,7 +33,9 @@
   let clearTimer;
   let controlLayout;
   let textChanged = false;
+  let activeMarker;
   const controlSelector = "a[href], button, input, select, textarea, label, summary, [role=button], [role=link], [role=menuitem], [role=tab]";
+  const sensitiveSelector = 'input[type="password"], input[autocomplete*="password"], input[autocomplete="one-time-code"], input[autocomplete="cc-number"], input[autocomplete="cc-csc"], [data-sensitive]';
   const changes = new MutationObserver(checkMutations);
   const shifts = typeof PerformanceObserver !== "undefined" && PerformanceObserver.supportedEntryTypes?.includes("layout-shift")
     ? new PerformanceObserver(list => checkShifts(list.getEntries()))
@@ -36,9 +43,29 @@
 
   function clear() {
     clearTimeout(clearTimer);
+    activeMarker = undefined;
     marker.classList.remove("visible");
     note.classList.remove("visible");
     note.textContent = "";
+  }
+
+  function unmask() {
+    maskLayer.textContent = "";
+  }
+
+  function mask() {
+    unmask();
+    for (const element of document.querySelectorAll(sensitiveSelector)) {
+      const { left, top, width, height } = element.getBoundingClientRect();
+      if (width <= 0 || height <= 0 || left + width <= 0 || top + height <= 0 || left >= innerWidth || top >= innerHeight) continue;
+      const box = document.createElement("div");
+      box.className = "mask-box";
+      box.style.left = left + "px";
+      box.style.top = top + "px";
+      box.style.width = width + "px";
+      box.style.height = height + "px";
+      maskLayer.append(box);
+    }
   }
 
   function changed() {
@@ -99,6 +126,7 @@
     clear();
     const left = x * innerWidth;
     const top = y * innerHeight;
+    activeMarker = { left, top };
     marker.style.left = left + "px";
     marker.style.top = top + "px";
     marker.classList.add("visible");
@@ -112,8 +140,19 @@
     return true;
   }
 
+  function onPageClick(event) {
+    if (!sharing || !activeMarker || !Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
+    if (Math.hypot(event.clientX - activeMarker.left, event.clientY - activeMarker.top) > 42) return;
+    const currentScope = scope;
+    clear();
+    try {
+      chrome.runtime.sendMessage?.({ channel: "kv-guide-step", scope: currentScope })?.catch?.(() => {});
+    } catch {}
+  }
+
   function listen(add) {
     const method = add ? "addEventListener" : "removeEventListener";
+    window[method]("click", onPageClick, true);
     window[method]("scroll", changed, true);
     window[method]("change", changed, true);
     window[method]("input", changed, true);
@@ -159,6 +198,8 @@
         reply({ revision, url: location.href, sharing });
         break;
       case "mark": reply(mark(message)); break;
+      case "mask": mask(); reply(true); break;
+      case "unmask": unmask(); reply(true); break;
       case "clear": clear(); reply(true); break;
       case "stop":
         if (sharing) listen(false);
@@ -166,6 +207,7 @@
         scope = undefined;
         changes.disconnect();
         shifts?.disconnect();
+        unmask();
         changed();
         host.remove();
         reply(true);

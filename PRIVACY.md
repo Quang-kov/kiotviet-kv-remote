@@ -5,7 +5,7 @@
 KV Remote is a Chrome extension designed to help KiotViet customer support staff assist customers remotely via tab annotations or Windows remote support.
 
 ## 1. Data We Process (Only With Explicit User Action)
-- **Tab Screenshots (Tab Guide mode):** When the user explicitly starts a guide session on a supported KiotViet tab and clicks **Chụp ảnh tab** ("Capture tab"), the extension captures the visible area of that active tab. The user previews the image and must click **Gửi ảnh này** ("Send this image") before it is transmitted.
+- **Tab Screenshots (Tab Guide mode):** When the user explicitly starts a guide session on a supported KiotViet tab and clicks **Chụp ảnh tab** ("Capture tab"), the extension automatically masks password and sensitive fields on-device, captures the visible area of that active tab, and removes the masks immediately. The user previews the image and must click **Gửi ảnh này** ("Send this image") before it is transmitted.
 - **Session Metadata & Annotations:** Temporary 6-digit session IDs, display names entered by support staff, and pointer coordinates/notes placed on a screenshot.
 - **Relay Server Address:** Stored locally in `chrome.storage.local` (`kvGuideEndpoint`).
 - **Windows Remote ID:** In Windows Remote mode, the RustDesk ID entered by staff is passed locally via Chrome Native Messaging (`com.kiotviet.kv_remote`) to the local RustDesk client.
